@@ -1,0 +1,92 @@
+<div class="dashboard">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="header-content">
+      <div class="header-brand">
+        <span class="logo-icon">🛡️</span>
+        <span>Thai Life Portal</span>
+      </div>
+      <div class="header-user">
+        <span>สวัสดี, {{ currentUser()?.name }}</span>
+        <button class="btn-outline btn-sm" (click)="logout()">ออกจากระบบ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon active">📋</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ activePoliciesCount() }}</span>
+          <span class="stat-label">กรมธรรม์ที่ใช้งาน</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon coverage">🏦</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalCoverage() | number }}</span>
+          <span class="stat-label">ทุนประกันรวม (บาท)</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon premium">💰</div>
+        <div class="stat-info">
+          <span class="stat-value">{{ totalPremium() | number }}</span>
+          <span class="stat-label">เบี้ยประกันรวม/ปี (บาท)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policy List -->
+    <section class="policy-section">
+      <div class="section-header">
+        <h2>กรมธรรม์ของคุณ</h2>
+        <a routerLink="/apply-policy" class="btn-primary btn-sm">+ สมัครกรมธรรม์ใหม่</a>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        @for (tab of ['all', 'active', 'pending', 'expired']; track tab) {
+          <button
+            class="filter-tab"
+            [class.active]="selectedFilter() === tab"
+            (click)="setFilter(tab)"
+          >
+            {{ tab === 'all' ? 'ทั้งหมด' : tab === 'active' ? 'ใช้งาน' : tab === 'pending' ? 'รอดำเนินการ' : 'หมดอายุ' }}
+          </button>
+        }
+      </div>
+
+      <!-- Loading -->
+      @if (isLoading()) {
+        <div class="loading-state">
+          <div class="spinner-lg"></div>
+          <p>กำลังโหลดข้อมูล...</p>
+        </div>
+      }
+
+      <!-- Policy Cards Grid -->
+      @if (!isLoading()) {
+        @if (filteredPolicies().length === 0) {
+          <div class="empty-state">
+            <span class="empty-icon">📭</span>
+            <p>ไม่พบกรมธรรม์ในหมวดนี้</p>
+            <a routerLink="/apply-policy" class="btn-primary">สมัครกรมธรรม์แรกของคุณ</a>
+          </div>
+        } @else {
+          <div class="policy-grid">
+            @for (policy of filteredPolicies(); track policy.id) {
+              <app-policy-card
+                [policy]="policy"
+                [productName]="getProductName(policy.productId)"
+                (viewDetail)="onPolicySelected($event)"
+              />
+            }
+          </div>
+        }
+      }
+    </section>
+  </main>
+</div>

@@ -1,0 +1,177 @@
+<div class="apply-page">
+  <div class="apply-container">
+    <div class="apply-header">
+      <a routerLink="/dashboard" class="btn-back">← กลับ</a>
+      <h1>สมัครกรมธรรม์ใหม่</h1>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      @for (s of steps; track s.step) {
+        <div class="step-item" [class.active]="currentStep() === s.step" [class.done]="currentStep() > s.step">
+          <div class="step-circle">
+            @if (currentStep() > s.step) { ✓ } @else { {{ s.step }} }
+          </div>
+          <span class="step-label">{{ s.label }}</span>
+        </div>
+        @if (s.step < 3) { <div class="step-line" [class.done]="currentStep() > s.step"></div> }
+      }
+    </div>
+
+    <div class="form-card">
+      <!-- Step 1: Personal Info -->
+      @if (currentStep() === 1) {
+        <form [formGroup]="personalForm" novalidate>
+          <h2>ข้อมูลส่วนตัว</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ชื่อ <span class="required">*</span></label>
+              <input type="text" formControlName="firstName" [class.is-invalid]="isInvalid(personalForm.get('firstName'))">
+              @if (isInvalid(personalForm.get('firstName'))) {
+                <span class="error-msg">กรุณากรอกชื่อ (อย่างน้อย 2 ตัวอักษร)</span>
+              }
+            </div>
+            <div class="form-group">
+              <label>นามสกุล <span class="required">*</span></label>
+              <input type="text" formControlName="lastName" [class.is-invalid]="isInvalid(personalForm.get('lastName'))">
+              @if (isInvalid(personalForm.get('lastName'))) {
+                <span class="error-msg">กรุณากรอกนามสกุล</span>
+              }
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>วันเกิด <span class="required">*</span></label>
+              <input type="date" formControlName="birthDate" [class.is-invalid]="isInvalid(personalForm.get('birthDate'))">
+              @if (isInvalid(personalForm.get('birthDate'))) {
+                <span class="error-msg">กรุณาเลือกวันเกิด</span>
+              }
+            </div>
+            <div class="form-group">
+              <label>เลขบัตรประชาชน <span class="required">*</span></label>
+              <input type="text" formControlName="idCardNumber" placeholder="13 หลัก" [class.is-invalid]="isInvalid(personalForm.get('idCardNumber'))">
+              @if (isInvalid(personalForm.get('idCardNumber'))) {
+                <span class="error-msg">กรุณากรอกเลขบัตรประชาชน 13 หลัก</span>
+              }
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>เบอร์โทรศัพท์ <span class="required">*</span></label>
+              <input type="tel" formControlName="phone" placeholder="0812345678" [class.is-invalid]="isInvalid(personalForm.get('phone'))">
+              @if (isInvalid(personalForm.get('phone'))) {
+                <span class="error-msg">กรุณากรอกเบอร์โทร 10 หลัก เริ่มต้นด้วย 0</span>
+              }
+            </div>
+          </div>
+          <div class="form-group">
+            <label>ที่อยู่ <span class="required">*</span></label>
+            <textarea formControlName="address" rows="3" [class.is-invalid]="isInvalid(personalForm.get('address'))"></textarea>
+            @if (isInvalid(personalForm.get('address'))) {
+              <span class="error-msg">กรุณากรอกที่อยู่ (อย่างน้อย 10 ตัวอักษร)</span>
+            }
+          </div>
+        </form>
+      }
+
+      <!-- Step 2: Plan Selection -->
+      @if (currentStep() === 2) {
+        <form [formGroup]="planForm" novalidate>
+          <h2>เลือกแผนประกัน</h2>
+          @if (isInvalid(planForm.get('productId'))) {
+            <span class="error-msg">กรุณาเลือกแผนประกัน</span>
+          }
+          <div class="product-grid">
+            @for (product of products(); track product.id) {
+              <div
+                class="product-card"
+                [class.selected]="planForm.get('productId')?.value === product.id"
+                (click)="planForm.get('productId')?.setValue(product.id)"
+              >
+                <div class="product-type-badge">{{ product.type }}</div>
+                <h3>{{ product.name }}</h3>
+                <div class="product-stats">
+                  <div class="product-stat">
+                    <span class="label">ทุนประกัน</span>
+                    <span class="value">{{ product.coverage | number }} บาท</span>
+                  </div>
+                  <div class="product-stat">
+                    <span class="label">เบี้ยประกัน/ปี</span>
+                    <span class="value">{{ product.premium | number }} บาท</span>
+                  </div>
+                </div>
+                <p class="product-desc">{{ product.description }}</p>
+              </div>
+            }
+          </div>
+          <div class="form-group" style="margin-top: 1.5rem">
+            <label>ความถี่การชำระ</label>
+            <select formControlName="paymentFrequency">
+              <option value="monthly">รายเดือน</option>
+              <option value="quarterly">รายไตรมาส</option>
+              <option value="annual">รายปี</option>
+            </select>
+          </div>
+        </form>
+      }
+
+      <!-- Step 3: Beneficiary + Confirm -->
+      @if (currentStep() === 3) {
+        <form [formGroup]="beneficiaryForm" novalidate>
+          <h2>ผู้รับผลประโยชน์ & ยืนยัน</h2>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ชื่อผู้รับผลประโยชน์ <span class="required">*</span></label>
+              <input type="text" formControlName="beneficiaryName" [class.is-invalid]="isInvalid(beneficiaryForm.get('beneficiaryName'))">
+              @if (isInvalid(beneficiaryForm.get('beneficiaryName'))) {
+                <span class="error-msg">กรุณากรอกชื่อผู้รับผลประโยชน์</span>
+              }
+            </div>
+            <div class="form-group">
+              <label>ความสัมพันธ์ <span class="required">*</span></label>
+              <select formControlName="beneficiaryRelation" [class.is-invalid]="isInvalid(beneficiaryForm.get('beneficiaryRelation'))">
+                <option value="">เลือกความสัมพันธ์</option>
+                <option value="คู่สมรส">คู่สมรส</option>
+                <option value="บิดา">บิดา</option>
+                <option value="มารดา">มารดา</option>
+                <option value="บุตร">บุตร</option>
+                <option value="พี่น้อง">พี่น้อง</option>
+              </select>
+              @if (isInvalid(beneficiaryForm.get('beneficiaryRelation'))) {
+                <span class="error-msg">กรุณาเลือกความสัมพันธ์</span>
+              }
+            </div>
+          </div>
+
+          <!-- Summary -->
+          @if (selectedProduct()) {
+            <div class="summary-box">
+              <h3>สรุปรายละเอียด</h3>
+              <div class="summary-row"><span>ผู้สมัคร</span><strong>{{ personalForm.get('firstName')?.value }} {{ personalForm.get('lastName')?.value }}</strong></div>
+              <div class="summary-row"><span>แผนประกัน</span><strong>{{ selectedProduct()?.name }}</strong></div>
+              <div class="summary-row"><span>ทุนประกัน</span><strong>{{ selectedProduct()?.coverage | number }} บาท</strong></div>
+              <div class="summary-row"><span>เบี้ยประกัน</span><strong>{{ selectedProduct()?.premium | number }} บาท/ปี</strong></div>
+              <div class="summary-row"><span>ความถี่ชำระ</span><strong>{{ getFrequencyLabel(planForm.get('paymentFrequency')?.value ?? '') }}</strong></div>
+            </div>
+          }
+        </form>
+      }
+
+      <!-- Navigation Buttons -->
+      <div class="form-actions">
+        @if (currentStep() > 1) {
+          <button class="btn-outline" (click)="prevStep()">← ย้อนกลับ</button>
+        }
+        @if (currentStep() < 3) {
+          <button class="btn-primary" (click)="nextStep()">ถัดไป →</button>
+        }
+        @if (currentStep() === 3) {
+          <button class="btn-primary" (click)="submit()" [disabled]="isSubmitting()">
+            @if (isSubmitting()) { <span class="spinner"></span> กำลังส่งข้อมูล... }
+            @else { ✅ ยืนยันการสมัคร }
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,205 @@
+// ============================
+// Global Design Tokens
+// ============================
+:root {
+  --color-primary:    #0f3460;
+  --color-secondary:  #16213e;
+  --color-accent:     #e94560;
+  --color-success:    #2e7d32;
+  --color-warning:    #f57c00;
+  --color-error:      #c62828;
+  --color-text:       #1a1a2e;
+  --color-text-muted: #888;
+  --color-bg:         #f5f7fa;
+  --color-white:      #ffffff;
+  --color-border:     #e0e0e0;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.15);
+
+  --font-family: 'Sarabun', 'Noto Sans Thai', sans-serif;
+}
+
+// ============================
+// Reset & Base
+// ============================
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  font-size: 16px;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; line-height: 1.3; }
+p { margin: 0; line-height: 1.6; }
+a { text-decoration: none; color: var(--color-primary); }
+
+// ============================
+// Form Elements
+// ============================
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #444;
+
+    .required { color: var(--color-error); margin-left: 2px; }
+  }
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='tel'],
+input[type='date'],
+input[type='number'],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+
+  &:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(15, 52, 96, 0.1);
+  }
+
+  &.is-invalid {
+    border-color: var(--color-error);
+    &:focus { box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1); }
+  }
+
+  &:disabled { background: #f5f5f5; cursor: not-allowed; }
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+.error-msg {
+  font-size: 0.75rem;
+  color: var(--color-error);
+}
+
+// ============================
+// Buttons
+// ============================
+.btn-primary,
+.btn-outline,
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.2s;
+  text-decoration: none;
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+
+  &:hover:not(:disabled) { filter: brightness(0.88); }
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+
+  &:hover:not(:disabled) { background: rgba(15, 52, 96, 0.05); }
+}
+
+.btn-danger {
+  background: var(--color-error);
+  color: #fff;
+  border-color: var(--color-error);
+}
+
+.btn-sm   { padding: 0.4rem 0.875rem; font-size: 0.82rem; }
+.btn-full { width: 100%; }
+
+// ============================
+// Status Badges
+// ============================
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.status-active    { background: #e8f5e9; color: #2e7d32; }
+.status-pending   { background: #fff8e1; color: #f57c00; }
+.status-expired   { background: #f5f5f5; color: #757575; }
+.status-cancelled { background: #ffebee; color: #c62828; }
+
+// ============================
+// Spinner / Loading
+// ============================
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner-lg {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================
+// Scrollbar
+// ============================
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }

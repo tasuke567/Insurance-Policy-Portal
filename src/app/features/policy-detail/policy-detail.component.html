@@ -1,0 +1,72 @@
+<div class="detail-page">
+  <div class="detail-container">
+    <button class="btn-back" (click)="goBack()">← กลับ</button>
+
+    @if (isLoading()) {
+      <div class="loading-state">
+        <div class="spinner-lg"></div>
+        <p>กำลังโหลดข้อมูล...</p>
+      </div>
+    }
+
+    @if (!isLoading() && policy()) {
+      <div class="detail-card">
+        <!-- Header -->
+        <div class="detail-header">
+          <div class="header-left">
+            <h1>{{ product()?.name ?? 'กรมธรรม์' }}</h1>
+            <p class="policy-number">เลขที่กรมธรรม์: {{ policy()!.policyNumber }}</p>
+          </div>
+          <span class="status-badge" [class]="'status-' + policy()!.status">
+            {{ getStatusLabel(policy()!.status) }}
+          </span>
+        </div>
+
+        <!-- Coverage Info -->
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label">ทุนประกัน</span>
+            <span class="info-value highlight">{{ policy()!.coverage | number }} บาท</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">เบี้ยประกัน/ปี</span>
+            <span class="info-value">{{ policy()!.premium | number }} บาท</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">วันที่เริ่มต้น</span>
+            <span class="info-value">{{ policy()!.startDate }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">วันที่สิ้นสุด</span>
+            <span class="info-value">{{ policy()!.endDate }}</span>
+          </div>
+        </div>
+
+        <!-- Beneficiary -->
+        <div class="section-block">
+          <h3>ผู้รับผลประโยชน์</h3>
+          <div class="info-row">
+            <span class="info-label">ชื่อ</span>
+            <span>{{ policy()!.beneficiaryName }}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">ความสัมพันธ์</span>
+            <span>{{ policy()!.beneficiaryRelation }}</span>
+          </div>
+        </div>
+
+        <!-- Product Features -->
+        @if (product()?.features?.length) {
+          <div class="section-block">
+            <h3>ความคุ้มครอง</h3>
+            <ul class="feature-list">
+              @for (feature of product()!.features; track feature) {
+                <li>✅ {{ feature }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

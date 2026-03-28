@@ -1,0 +1,135 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "demo@thailife.com",
+      "password": "1234",
+      "name": "สมชาย ใจดี",
+      "role": "customer"
+    },
+    {
+      "id": 2,
+      "email": "admin@thailife.com",
+      "password": "admin1234",
+      "name": "ผู้ดูแลระบบ",
+      "role": "admin"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "ประกันชีวิต สุขใจ 10",
+      "type": "life",
+      "premium": 5000,
+      "coverage": 1000000,
+      "description": "ประกันชีวิตแบบสะสมทรัพย์ คุ้มครอง 10 ปี รับเงินคืนทุกปี",
+      "image": "/images/life.jpg",
+      "features": [
+        "คุ้มครองชีวิต 1,000,000 บาท",
+        "รับเงินคืน 2% ทุกปี",
+        "เบี้ยประกันลดหย่อนภาษีได้",
+        "ไม่ต้องตรวจสุขภาพ (อายุไม่เกิน 40 ปี)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ประกันสุขภาพ เมดิแคร์",
+      "type": "health",
+      "premium": 8000,
+      "coverage": 500000,
+      "description": "ประกันสุขภาพครอบคลุมค่ารักษาพยาบาล ทั้งผู้ป่วยในและผู้ป่วยนอก",
+      "image": "/images/health.jpg",
+      "features": [
+        "ค่าห้องพักโรงพยาบาล 4,000 บาท/คืน",
+        "ค่ารักษาพยาบาลสูงสุด 500,000 บาท/ปี",
+        "ผู้ป่วยนอก 1,000 บาท/ครั้ง (30 ครั้ง/ปี)",
+        "คุ้มครองโรคร้ายแรง 20 โรค"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "ประกันอุบัติเหตุ PA พลัส",
+      "type": "accident",
+      "premium": 1200,
+      "coverage": 300000,
+      "description": "ประกันอุบัติเหตุส่วนบุคคล คุ้มครอง 24 ชั่วโมง ทั่วโลก",
+      "image": "/images/accident.jpg",
+      "features": [
+        "คุ้มครองการเสียชีวิตจากอุบัติเหตุ 300,000 บาท",
+        "ค่ารักษาพยาบาลจากอุบัติเหตุ 30,000 บาท",
+        "คุ้มครองทั่วโลก 24 ชั่วโมง",
+        "เบี้ยประกันเริ่มต้นเพียง 100 บาท/เดือน"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "ประกันสะสมทรัพย์ ออมมั่งมี",
+      "type": "savings",
+      "premium": 12000,
+      "coverage": 200000,
+      "description": "ออมเงินพร้อมรับความคุ้มครอง ผลตอบแทนสูงกว่าเงินฝาก",
+      "image": "/images/savings.jpg",
+      "features": [
+        "รับเงินก้อนเมื่อครบสัญญา",
+        "ผลตอบแทน 3-4% ต่อปี",
+        "คุ้มครองชีวิตตลอดสัญญา",
+        "สามารถกู้เงินได้สูงถึง 80% ของมูลค่ากรมธรรม์"
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": 1,
+      "userId": 1,
+      "productId": 1,
+      "policyNumber": "TL-2024-100001",
+      "status": "active",
+      "startDate": "2024-01-15",
+      "endDate": "2034-01-15",
+      "premium": 5000,
+      "coverage": 1000000,
+      "beneficiaryName": "สมหญิง ใจดี",
+      "beneficiaryRelation": "คู่สมรส"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "productId": 2,
+      "policyNumber": "TL-2024-100002",
+      "status": "active",
+      "startDate": "2024-03-01",
+      "endDate": "2025-03-01",
+      "premium": 8000,
+      "coverage": 500000,
+      "beneficiaryName": "สมชาย ใจดี",
+      "beneficiaryRelation": "ตนเอง"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "productId": 3,
+      "policyNumber": "TL-2023-099876",
+      "status": "expired",
+      "startDate": "2023-01-01",
+      "endDate": "2024-01-01",
+      "premium": 1200,
+      "coverage": 300000,
+      "beneficiaryName": "สมหญิง ใจดี",
+      "beneficiaryRelation": "คู่สมรส"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "productId": 4,
+      "policyNumber": "TL-2025-200001",
+      "status": "pending",
+      "startDate": "2025-06-01",
+      "endDate": "2035-06-01",
+      "premium": 12000,
+      "coverage": 200000,
+      "beneficiaryName": "สมชัย ใจดี",
+      "beneficiaryRelation": "บิดา"
+    }
+  ],
+  "inquiries": []
+}
